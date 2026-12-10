@@ -1,3 +1,25 @@
+"""
+zeta_graph_gif.py
+
+Generates an animated side-by-side GIF (`zeta_zeros_staircase.gif`) showing how
+the nontrivial zeros of the Riemann zeta function rebuild the prime-counting
+staircase pi(x) on x in [0, 115] via Riemann's explicit formula and Mobius
+inversion:
+
+  - Left panel (Actual zeros, Re(s) = 0.5): starts at Riemann's smooth starting
+    curve S(x) and cumulatively adds wave corrections from the first 1,000
+    conjugate zeta zero pairs on the critical line, converging onto pi(x).
+  - Right panel (Hypothetical off-line zeros): replaces the first zero pair
+    0.5 +/- i*gamma_1 with symmetric off-line pairs at Re(s) = 0.9 and 0.1
+    (keeping the remaining 999 pairs on Re(s) = 0.5), illustrating how a single
+    off-line zero introduces a large growing wave that pulls the curve off pi(x).
+  - Gauss's logarithmic integral Li(x) is shown as a dashed reference curve
+    throughout, alongside exact values at x = 100.
+
+The first MAX_ZEROS imaginary parts of the zeta zeros are computed in parallel
+via mpmath on the first run and cached to `zeta_zeros_<MAX_ZEROS>.npy`.
+"""
+
 import io
 import os
 from concurrent.futures import ProcessPoolExecutor
